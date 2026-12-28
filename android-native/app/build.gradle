@@ -1,6 +1,6 @@
 plugins { id "com.android.application" }
 
-def webUrl = (project.findProperty("webUrl") ?: "https://www.apartcarelite.com").toString()
+def webUrl = (project.findProperty("webUrl") ?: "https://apartcarelite-v6513-alignment-test.vercel.app").toString()
 
 android {
     namespace "com.gkmasolutions.apartcarelite"
