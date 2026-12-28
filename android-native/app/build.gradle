@@ -1,4 +1,4 @@
-plugins { id "com.android.application" version "8.10.1" apply false }
+plugins { id "com.android.application" }
 
 def webUrl = (project.findProperty("webUrl") ?: "https://www.apartcarelite.com").toString()
 
