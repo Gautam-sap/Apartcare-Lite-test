@@ -1,4 +1,4 @@
-plugins { id "com.android.application" }
+plugins { id "com.android.application" version "8.10.1" }
 
 def webUrl = (project.findProperty("webUrl") ?: "https://apartcarelite-v6513-alignment-test.vercel.app").toString()
 
