@@ -9,9 +9,23 @@ android {
         applicationId "com.gkmasolutions.apartcarelite"
         minSdk 29
         targetSdk 36
-        versionCode 6526
+        versionCode((System.getenv("VERSION_CODE") ?: "6526") as int)
         versionName "6.5.26"
         buildConfigField "String", "WEB_URL", "\"${webUrl}\""
+    }
+    def keystore = System.getenv("KEYSTORE_FILE")
+    signingConfigs {
+        release {
+            if (keystore) {
+                storeFile file(keystore)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release { if (keystore) signingConfig signingConfigs.release }
     }
     buildFeatures { buildConfig true }
     compileOptions {
